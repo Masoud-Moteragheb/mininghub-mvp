@@ -33,17 +33,33 @@ export default async function CommunityThreadPage({
     orderBy: { createdAt: "asc" },
   });
 
+  // Thread.tags are stored as "key:value" (e.g. "tag:Case Study", "country:Spain").
+  const meta: Record<string, string> = {};
+  for (const raw of thread.tags ?? []) {
+    const [key, ...rest] = raw.split(":");
+    const value = rest.join(":").trim();
+    if (value) meta[key] = value;
+  }
+  const rawTag = (meta.tag ?? thread.tags?.[0] ?? "").toLowerCase();
+  const tag: CommunityItem["tag"] = rawTag.includes("case")
+    ? "Case Study"
+    : rawTag.includes("news")
+      ? "News"
+      : rawTag.includes("job")
+        ? "Job"
+        : "Q&A";
+
   const post: CommunityItem = {
     id: thread.id,
     title: thread.title,
     excerpt: thread.body,
-    tag: (thread.tags?.[0] as any) ?? "Q&A",
-    mine: undefined,
-    mineType: undefined,
-    country: undefined,
-    commodity: undefined,
-    author: "Demo User",
-    role: "Community member",
+    tag,
+    mine: meta.mine,
+    mineType: meta.mineType,
+    country: meta.country,
+    commodity: meta.commodity,
+    author: "Community member",
+    role: undefined,
     createdAt: thread.createdAt.toISOString(),
     replies: thread.replies ?? dbReplies.length,
     likes: thread.likes ?? 0,
