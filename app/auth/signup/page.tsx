@@ -28,7 +28,7 @@ export default function SignupPage() {
   }
 
   return (
-    <section className="min-h-[70vh] grid place-items-center">
+    <section className="container-page grid min-h-[70vh] place-items-center py-12">
       <form onSubmit={onSubmit} className="w-full max-w-md">
         <AuthCard
           title="Create your MiningHub account"

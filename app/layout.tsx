@@ -4,16 +4,29 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "MiningHub • MVP",
-  description: "A professional network for mining & water engineers",
+  title: {
+    default: "MiningHub · Mining & mine-water knowledge network",
+    template: "%s · MiningHub",
+  },
+  description:
+    "Real mining, mine-water and hydrogeology projects, field lessons and events for engineers across Europe.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        />
+      </head>
+      <body className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="max-w-5xl mx-auto p-6">{children}</main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

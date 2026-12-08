@@ -195,7 +195,7 @@ export default function CommunityClient({ initialItems }: Props) {
   return (
     <div className="space-y-6">
       {/* Top controls: search + filters + sort */}
-      <div className="space-y-4 rounded-xl border border-neutral-100 bg-white/60 p-4 shadow-sm shadow-black/5">
+      <div className="space-y-4 rounded-2xl border border-paper-line bg-white p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-xs">
             <input
@@ -432,7 +432,7 @@ export default function CommunityClient({ initialItems }: Props) {
           No posts found for the selected filters.
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid gap-5 md:grid-cols-2">
           {filtered.map((item) => (
             <CommunityCard
               key={item.id}

@@ -1,8 +1,11 @@
 // app/community/page.tsx
 import { prisma } from "@/lib/prisma";
 import CommunityClient from "@/components/CommunityClient";
+import PageHeader from "@/components/PageHeader";
+import { tagValue } from "@/lib/tags";
 
 export const revalidate = 0;
+export const metadata = { title: "Community" };
 
 export type CommunityItem = {
   id: string;
@@ -44,11 +47,11 @@ function mapThreadToCommunityItem(thread: any): CommunityItem {
 
     tag: normalizeTag(thread.tags?.[0]),
 
-    // این‌ها فعلاً در مدل Thread نداریم → خالی می‌گذاریم
-    mine: undefined,
-    mineType: undefined,
-    country: undefined,
-    commodity: undefined,
+    // Extra details are stored as "key:value" tags (e.g. "country:Spain").
+    mine: tagValue(thread.tags, "mine"),
+    mineType: tagValue(thread.tags, "mineType"),
+    country: tagValue(thread.tags, "country"),
+    commodity: tagValue(thread.tags, "commodity"),
 
     // چون Thread فیلد author/role ندارد،
     // یک مقدار پیش‌فرض قابل‌نمایش می‌گذاریم
@@ -77,25 +80,15 @@ export default async function CommunityPage() {
   const items: CommunityItem[] = threads.map(mapThreadToCommunityItem);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Community</h1>
-          <p className="mt-1 text-sm text-neutral-500">
-            Questions, real-world experiences, and projects from mining and
-            water engineers.
-          </p>
-        </div>
-
-        <button
-          className="opacity-60 cursor-not-allowed rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm"
-          title="Coming soon"
-        >
-          + New post (soon)
-        </button>
+    <div className="container-page py-12">
+      <PageHeader
+        eyebrow="Community"
+        title="Ask, answer, learn from the field"
+        text="Questions, case studies and news from mining and water engineers."
+      />
+      <div className="mt-10">
+        <CommunityClient initialItems={items} />
       </div>
-
-      <CommunityClient initialItems={items} />
     </div>
   );
 }

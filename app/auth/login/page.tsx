@@ -18,7 +18,7 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="min-h-[70vh] grid place-items-center">
+    <section className="container-page grid min-h-[70vh] place-items-center py-12">
       <form onSubmit={onSubmit} className="w-full max-w-md">
         <AuthCard
           title="Sign in to MiningHub"
