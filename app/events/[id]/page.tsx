@@ -19,7 +19,6 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
   const event = await prisma.event.findUnique({
     where: { id },
     include: {
-      createdBy: true,
       organization: true,
     },
   });

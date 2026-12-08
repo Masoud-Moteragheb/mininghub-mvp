@@ -103,25 +103,39 @@ export async function POST(req: Request) {
       commodity?: string | null;
     };
 
-    if (!title || !text) {
+    if (
+      typeof title !== "string" ||
+      typeof text !== "string" ||
+      !title.trim() ||
+      !text.trim()
+    ) {
       return NextResponse.json(
         { error: "Title and body are required" },
         { status: 400 }
       );
     }
 
+    if (title.length > 200 || text.length > 10000) {
+      return NextResponse.json(
+        { error: "Title or body is too long" },
+        { status: 400 }
+      );
+    }
+
     // tags را به صورت key:value ذخیره می‌کنیم تا بعداً بتوانیم دوباره بخوانیم
     const tags: string[] = [];
-    if (tag) tags.push(`tag:${tag}`);
-    if (mine) tags.push(`mine:${mine}`);
-    if (mineType) tags.push(`mineType:${mineType}`);
-    if (country) tags.push(`country:${country}`);
-    if (commodity) tags.push(`commodity:${commodity}`);
+    if (["Q&A", "Case Study", "News", "Job"].includes(tag)) tags.push(`tag:${tag}`);
+    const short = (v?: string | null) =>
+      typeof v === "string" ? v.trim().slice(0, 100) : "";
+    if (short(mine)) tags.push(`mine:${short(mine)}`);
+    if (short(mineType)) tags.push(`mineType:${short(mineType)}`);
+    if (short(country)) tags.push(`country:${short(country)}`);
+    if (short(commodity)) tags.push(`commodity:${short(commodity)}`);
 
     const thread = await prisma.thread.create({
       data: {
-        title,
-        body: text,
+        title: title.trim(),
+        body: text.trim(),
         tags,
         likes: 0,
         replies: 0,

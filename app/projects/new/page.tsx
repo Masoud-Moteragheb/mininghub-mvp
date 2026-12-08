@@ -8,8 +8,6 @@ export default function NewProjectPage() {
 
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
-  const [location, setLocation] = useState("");
-  const [country, setCountry] = useState("");
   const [tags, setTags] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,8 +30,6 @@ export default function NewProjectPage() {
         body: JSON.stringify({
           title: title.trim(),
           summary: summary.trim() || null,
-          location: location.trim() || null,
-          country: country.trim() || null,
           // tags در دیتابیس به صورت String[] است
           tags: tags
             .split(",")
@@ -45,7 +41,7 @@ export default function NewProjectPage() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data?.message || "Failed to create project.");
+        throw new Error(data?.error || "Failed to create project.");
       }
 
       const data = await res.json();
@@ -103,32 +99,6 @@ export default function NewProjectPage() {
             onChange={(e) => setSummary(e.target.value)}
             placeholder="What is this project about? Main objectives, methods, outcomes…"
           />
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1">
-            <label className="block text-sm font-medium text-gray-700">
-              Location (city / mine site)
-            </label>
-            <input
-              className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="e.g. Freiberg, Saxony"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="block text-sm font-medium text-gray-700">
-              Country
-            </label>
-            <input
-              className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              placeholder="e.g. Germany"
-            />
-          </div>
         </div>
 
         <div className="space-y-1">

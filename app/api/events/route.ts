@@ -1,57 +1,30 @@
 // app/api/events/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { checkAdminCode } from "@/lib/admin";
+import { createEventSchema, firstIssue } from "@/lib/validation";
 
 export async function POST(req: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
 
-    const {
-      adminCode,
-      title,
-      description,
-      date,
-      endDate,
-      location,
-      country,
-      url,
-      organizationId,
-    } = body;
+  const auth = checkAdminCode(req, body?.adminCode);
+  if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
-    // ✅ چک کردن کد ادمین
-    if (!adminCode || adminCode !== process.env.ADMIN_EVENT_CODE) {
-      return NextResponse.json(
-        { error: "Not authorized" },
-        { status: 401 }
-      );
-    }
+  const parsed = createEventSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: firstIssue(parsed.error) }, { status: 400 });
+  }
 
-    if (!title || !date) {
-      return NextResponse.json(
-        { error: "Title and date are required." },
-        { status: 400 }
-      );
-    }
-
-    const event = await prisma.event.create({
-      data: {
-        title,
-        description,
-        date: new Date(date),
-        endDate: endDate ? new Date(endDate) : null,
-        location,
-        country,
-        url,
-        organizationId: organizationId || null,
-      },
-    });
-
+  try {
+    const event = await prisma.event.create({ data: parsed.data });
     return NextResponse.json({ event }, { status: 201 });
   } catch (err) {
     console.error("Error creating event:", err);
-    return NextResponse.json(
-      { error: "Failed to create event" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to create event" }, { status: 500 });
   }
 }

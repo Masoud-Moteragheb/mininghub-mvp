@@ -1,47 +1,53 @@
 // app/api/projects/route.ts
 import { NextResponse } from "next/server";
-import { prisma } from "../../../lib/prisma";
-import { createProjectSchema } from "../../../lib/validation";
+import { z } from "zod";
+import { prisma, publicOwner } from "@/lib/prisma";
+import { createProjectSchema, firstIssue } from "@/lib/validation";
+
+const DEMO_OWNER_EMAIL = "demo@mininghub.local";
 
 export async function GET() {
   try {
     const items = await prisma.project.findMany({
       orderBy: { createdAt: "desc" },
-      include: { owner: true },
+      include: { owner: publicOwner },
     });
     return NextResponse.json(items);
-  } catch (e: any) {
+  } catch (e) {
     console.error("GET /api/projects error:", e);
-    return NextResponse.json({ error: e?.message ?? "Server error" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to load projects" }, { status: 500 });
   }
 }
 
 export async function POST(req: Request) {
+  let body: z.infer<typeof createProjectSchema>;
   try {
-    const payload = await req.json();
-    const body = createProjectSchema.parse(payload); // ✅ validation
+    body = createProjectSchema.parse(await req.json());
+  } catch (e) {
+    return NextResponse.json({ error: firstIssue(e, "Invalid payload") }, { status: 400 });
+  }
 
-    const email = body.ownerEmail ?? "demo@mininghub.local";
+  try {
+    // Until real accounts exist, all projects belong to the demo user.
     const user = await prisma.user.upsert({
-      where: { email },
+      where: { email: DEMO_OWNER_EMAIL },
       update: {},
-      create: { email, name: "Demo User" },
+      create: { email: DEMO_OWNER_EMAIL, name: "Demo User" },
     });
 
-    const proj = await prisma.project.create({
+    const project = await prisma.project.create({
       data: {
-        title: body.title.trim(),
-        summary: body.summary?.trim() || null,
+        title: body.title,
+        summary: body.summary || null,
         tags: body.tags ?? [],
         ownerId: user.id,
       },
-      include: { owner: true },
+      include: { owner: publicOwner },
     });
 
-    return NextResponse.json(proj, { status: 201 });
-  } catch (e: any) {
+    return NextResponse.json({ project }, { status: 201 });
+  } catch (e) {
     console.error("POST /api/projects error:", e);
-    const msg = e?.issues?.[0]?.message ?? e?.message ?? "Invalid payload";
-    return NextResponse.json({ error: msg }, { status: 400 });
+    return NextResponse.json({ error: "Failed to create project" }, { status: 500 });
   }
 }

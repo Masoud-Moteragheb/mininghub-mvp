@@ -2,21 +2,21 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { format } from "date-fns";
+import { Pagination } from "@/components/Pagination";
 
 export const revalidate = 0;
 
 const PAGE_SIZE = 9;
 
 type Props = {
-  searchParams?: {
-    page?: string;
-  };
+  // در Next.js 16، searchParams یک Promise است
+  searchParams: Promise<{ page?: string }>;
 };
 
 export default async function ProjectsPage({ searchParams }: Props) {
   // page number from URL: /projects?page=2
-  const pageParam = searchParams?.page ?? "1";
-  const page = Number(pageParam) || 1;
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Math.floor(Number(pageParam)) || 1);
 
   const [totalCount, projects] = await Promise.all([
     prisma.project.count(),
@@ -133,7 +133,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
         })}
       </div>
 
-      
+      <Pagination currentPage={page} totalPages={totalPages} basePath="/projects" />
     </main>
   );
 }

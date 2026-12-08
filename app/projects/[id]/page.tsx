@@ -1,5 +1,5 @@
 // app/projects/[id]/page.tsx
-import { prisma } from "@/lib/prisma";
+import { prisma, publicOwner } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -21,7 +21,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const project = await prisma.project.findUnique({
     where: { id },           // دیگر Number() لازم نیست
     include: {
-      owner: true,
+      owner: publicOwner,
     },
   });
 
