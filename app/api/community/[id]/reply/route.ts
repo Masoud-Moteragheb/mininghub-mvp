@@ -11,10 +11,10 @@ export async function POST(
     const { id } = await context.params;
 
     const { body } = (await req.json()) as { body: string };
-    const text = body?.trim();
-    if (!text) {
+    const text = typeof body === "string" ? body.trim() : "";
+    if (!text || text.length > 5000) {
       return NextResponse.json(
-        { error: "Reply body is required" },
+        { error: "Reply must be between 1 and 5000 characters" },
         { status: 400 }
       );
     }

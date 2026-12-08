@@ -1,37 +1,57 @@
 import { NextResponse } from "next/server";
-import { prisma } from "../../../../lib/prisma";
-import { updateProjectSchema } from "../../../../lib/validation";
+import { Prisma } from "@prisma/client";
+import { prisma, publicOwner } from "@/lib/prisma";
+import { checkAdminCode } from "@/lib/admin";
+import { firstIssue, updateProjectSchema } from "@/lib/validation";
 
 type Ctx = { params: Promise<{ id: string }> };
 
+function notFoundOr500(e: unknown, action: string) {
+  if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2025") {
+    return NextResponse.json({ error: "Project not found" }, { status: 404 });
+  }
+  console.error(`${action} /api/projects/[id] error:`, e);
+  return NextResponse.json({ error: `${action} failed` }, { status: 500 });
+}
+
+// Editing and deleting projects requires the admin code (x-admin-code header).
 export async function PATCH(req: Request, context: Ctx) {
+  const auth = checkAdminCode(req, null);
+  if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
+
+  let data;
+  try {
+    data = updateProjectSchema.parse(await req.json());
+  } catch (e) {
+    return NextResponse.json({ error: firstIssue(e) }, { status: 400 });
+  }
+
   try {
     const { id } = await context.params;
-    const payload = await req.json();
-    const data = updateProjectSchema.parse(payload); // ✅ validate
-
     const updated = await prisma.project.update({
       where: { id },
       data: {
-        title: data.title?.trim(),
-        summary: data.summary?.trim() ?? undefined,
-        tags: data.tags ?? undefined,
+        title: data.title,
+        summary: data.summary === undefined ? undefined : data.summary || null,
+        tags: data.tags,
       },
-      include: { owner: true },
+      include: { owner: publicOwner },
     });
     return NextResponse.json(updated);
-  } catch (e: any) {
-    const message = e?.issues?.[0]?.message ?? e?.message ?? "Update failed";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch (e) {
+    return notFoundOr500(e, "Update");
   }
 }
 
-export async function DELETE(_req: Request, context: Ctx) {
+export async function DELETE(req: Request, context: Ctx) {
+  const auth = checkAdminCode(req, null);
+  if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
+
   try {
     const { id } = await context.params;
     await prisma.project.delete({ where: { id } });
     return NextResponse.json({ ok: true });
-  } catch (e: any) {
-    return NextResponse.json({ ok: false, error: e?.message ?? "Delete failed" }, { status: 400 });
+  } catch (e) {
+    return notFoundOr500(e, "Delete");
   }
 }

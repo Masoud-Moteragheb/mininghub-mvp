@@ -31,6 +31,7 @@ export default async function HomePage() {
       take: 3,
     }),
     prisma.event.findMany({
+      where: { date: { gte: new Date() } }, // فقط رویدادهای آینده
       orderBy: { date: "asc" }, // نزدیک‌ترین رویدادها
       take: 3,
     }),
@@ -164,7 +165,7 @@ export default async function HomePage() {
                   className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/70 hover:shadow-md"
                 >
                   <span className="inline-flex w-fit rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-                    {t.tags?.[0] ?? "Q&A"}
+                    {threadTagLabel(t.tags)}
                   </span>
                   <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900">
                     {t.title}
@@ -301,6 +302,12 @@ function EmptyCard({ text }: { text: string }) {
       {text}
     </div>
   );
+}
+
+function threadTagLabel(tags?: string[] | null) {
+  const raw = tags?.find((t) => t.startsWith("tag:")) ?? tags?.[0];
+  if (!raw) return "Q&A";
+  return raw.startsWith("tag:") ? raw.slice(4).trim() || "Q&A" : raw;
 }
 
 function formatEventDate(date: Date | string) {

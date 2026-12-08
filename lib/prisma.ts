@@ -8,3 +8,6 @@ export const prisma =
   });
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+
+// Only expose public owner fields (never email or password).
+export const publicOwner = { select: { id: true, name: true } } as const;
