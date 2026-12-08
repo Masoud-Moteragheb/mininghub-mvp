@@ -10,6 +10,7 @@ const navItems = [
   { href: "/projects", label: "Projects" },
   { href: "/community", label: "Community" },
   { href: "/events", label: "Events" },
+  { href: "/about", label: "About" },
 ];
 
 export default function SiteHeader() {
