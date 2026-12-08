@@ -16,97 +16,97 @@ const EDITORIAL_USER = {
 
 const projects = [
   {
-    id: "seed-proj-escondida-ews",
-    title: "Escondida Water Supply (EWS) – seawater desalination for the world's largest copper mine",
+    id: "seed-proj-rhine-water-pipeline",
+    title: "Rhine Water Transport Pipeline – filling the Hambach and Garzweiler lignite pits (Germany)",
     summary:
-      "BHP's Escondida Water Supply project in northern Chile added a 2,500 L/s seawater desalination plant (on top of an existing 525 L/s plant). " +
-      "Desalinated water is pumped through two 42-inch pipelines up to about 3,200 m above sea level to the mine, so that Escondida can progressively stop drawing on high-Andean aquifers. " +
-      "Total investment was about US$3.43 billion, including pumping stations, a mine reservoir and high-voltage power infrastructure. " +
-      "Source: https://www.bhp.com/news/media-centre/releases/2018/04/2500ls-plant-is-the-largest-in-latin-america",
-    tags: ["Desalination", "Water supply", "Copper", "Chile", "Pumping"],
+      "RWE is building a ~45 km underground steel pipeline (2.20 m and 1.40 m diameter, ~10,000 pipe sections) from an intake on the Rhine near Dormagen to the Rhenish lignite district. " +
+      "A distribution structure at Grevenbroich-Allrath splits the flow towards the Hambach and Garzweiler open pits; water enters the future Hambach lake at Elsdorf. " +
+      "Approval was granted by Bezirksregierung Arnsberg in January 2026, construction started in March 2026 and takes about five years. Filling of Hambach is planned from 2030 and Garzweiler from 2036. " +
+      "Source: https://www.rwe.com/presse/rwe-power/2026-03-17-spatenstich-fuer-die-rheinwassertransportleitung/",
+    tags: ["Pit lakes", "Mine closure", "Pipelines", "Lignite", "Germany"],
   },
   {
-    id: "seed-proj-oyu-tolgoi-water",
-    title: "Oyu Tolgoi – running a copper mine on a deep saline aquifer in the Gobi",
+    id: "seed-proj-ruhr-mine-water",
+    title: "Ruhr hard-coal mine water concept – controlled mine water rise after 2018 (Germany)",
     summary:
-      "Rio Tinto's Oyu Tolgoi mine in Mongolia's South Gobi takes its process water from the Gunii Hooloi aquifer, about 150 m deep and holding roughly 6.8 billion m³ of non-potable saline water, so it does not compete with herders' shallow wells. " +
-      "The operation reported about 420 litres of water per tonne of ore processed (2016), roughly half the industry average, with a target of recycling more than 80% of the water used in production. " +
-      "Source: https://ceowatermandate.org/resources/rio-tinto-optimizing-the-efficient-use-of-scarce-water-resources-at-oyu-tolgoi-mine-2017/",
-    tags: ["Hydrogeology", "Water recycling", "Copper", "Mongolia", "Arid regions"],
+      "After hard-coal mining in the Ruhr ended in 2018, RAG must pump mine water forever (an 'eternity task'). Its concept concentrates pumping at a few central sites, connected underground, " +
+      "and lets mine water rise in a controlled way from more than 1,000 m to about 600 m depth, with safety margins below drinking-water aquifers and sensors that allow pumps to be restarted. " +
+      "About 80 million m³ of mine water was being lifted from depths of up to 1.5 km; the RAG-Stiftung finances the eternity tasks (estimated ~€220 million per year). " +
+      "Source: https://www.spektrum.de/news/nach-dem-steinkohleaus-kommt-das-wasser/1613698",
+    tags: ["Mine water", "Hydrogeology", "Post-mining", "Coal", "Germany"],
   },
   {
-    id: "seed-proj-quellaveco-water",
-    title: "Quellaveco – using naturally unusable river water for a new copper mine",
+    id: "seed-proj-wismut-schlema",
+    title: "Wismut Schlema-Alberoda – treating flooded uranium mine water (Saxony, Germany)",
     summary:
-      "Anglo American's Quellaveco copper mine in southern Peru draws about 80% of its operating water from the Titire river, whose water is naturally too high in salt, boron and arsenic for human, livestock or agricultural use, " +
-      "and about 20% from a new 60 million m³ dam and reservoir in the high mountains. Water reaches the mine through a 95 km gravity-fed pipeline, and a river diversion tunnel was built around the pit area. " +
-      "Source: https://www.miningweekly.com/article/quellaveco-copper-project-peru-2019-10-18",
-    tags: ["Water supply", "Dams", "Copper", "Peru", "Pipelines"],
+      "Wismut GmbH remediates the legacy uranium mines of East Germany. At Schlema-Alberoda the flooded underground mine discharges water that is treated for uranium, radium, arsenic, iron and manganese before release. " +
+      "The plant has a design capacity of 1,150 m³/h; its two nearly identical lines started in 1998 and 2000. Treatment residues are immobilised and placed in an engineered cell at waste rock dump 371. " +
+      "Source: https://wismut.de/en/aue_water-treatment.php",
+    tags: ["Water treatment", "Uranium", "Remediation", "Mine flooding", "Germany"],
   },
   {
-    id: "seed-proj-persian-gulf-sirjan",
-    title: "Persian Gulf to Sirjan water transfer – desalinated seawater for Iran's iron ore and copper industry",
+    id: "seed-proj-lusatia-spree-ochre",
+    title: "'Brown Spree' – fighting iron ochre from former lignite mines in Lusatia (Germany)",
     summary:
-      "A roughly 300 km pipeline with seven pumping stations carries desalinated water from Bandar Abbas (Hormozgan) to Sirjan in Kerman province, with a planned capacity of about 200 million m³ per year. " +
-      "Of the reported ~US$300 million cost, US$200 million came from Chadormalu Mining & Industrial Co., Gol-e-Gohar Mining & Industrial Co. and National Iranian Copper Industries Co.; " +
-      "users include the Gol-e-Gohar complex and the Sarcheshmeh copper mine, as well as drinking water supply. Implemented by the Persian Gulf Water Supply and Transmission Company. " +
-      "Source: https://www.thestar.com.my/news/world/2020/07/28/iran-plans-to-transfer-gulf-water-to-kerman-province-in-sw",
-    tags: ["Desalination", "Water transfer", "Iron ore", "Copper", "Iran"],
+      "Groundwater lowering for lignite mining exposed pyrite and marcasite in Lusatian soils; as groundwater rebounds, iron hydroxide and sulphate reach the Spree and turn it brown. " +
+      "LMBV and the mining authorities of Brandenburg and Saxony run a programme of modular water treatment plants (e.g. Ruhlmühle), a conditioning plant at the inflow to the Spremberg reservoir, " +
+      "horizontal drains and well galleries, and a planned cutoff wall at the Lohsa II basin, backed by mine-hydrological monitoring. " +
+      "Source: https://lmbv.de/bergbaufolgen/verockerung-versalzung/loesungen-fuer-die-spree",
+    tags: ["Acid mine drainage", "Water treatment", "Lignite", "Post-mining", "Germany"],
   },
   {
-    id: "seed-proj-kakula-dewatering",
-    title: "Kakula mine (Kamoa-Kakula) – dewatering after the 2025 seismic event",
+    id: "seed-proj-vulcan-lionheart",
+    title: "Vulcan Lionheart – geothermal lithium from Upper Rhine brines (Germany)",
     summary:
-      "After seismic activity in May 2025 damaged parts of Ivanhoe Mines' Kakula underground copper mine in the DRC and flooded the eastern side, the company ran a staged dewatering programme. " +
-      "Stage 1 stabilised water levels (completed 2 June 2025). Stage 2 used five 650 L/s submersible pumps (one spare) installed in pairs down two 400 m shafts, powered by a dedicated 20 MW generator. " +
-      "Stage 3 rehabilitates and recommissions the main underground pump stations. A useful real-world reference for emergency mine dewatering design. " +
-      "Source: https://www.miningweekly.com/article/stage-two-dewatering-at-kakula-expected-to-start-imminently-2025-08-25",
-    tags: ["Dewatering", "Underground mining", "Copper", "DRC", "Pumping"],
+      "Vulcan Energy's Lionheart project in the Upper Rhine Valley extracts lithium from hot geothermal brines with its VULSORB sorption process and uses the brine's heat for processing. " +
+      "It targets 24,000 t/y of lithium hydroxide monohydrate (enough for ~500,000 EV batteries) plus ~275 GWh of renewable power and ~560 GWh of heat per year, over an estimated 30-year life. " +
+      "A €2.2 billion financing package reached financial close in May 2026. " +
+      "Source: https://www.miningweekly.com/article/vulcan-reaches-financial-close-on-39bn-lionheart-lithium-hydroxide-monohydrate-plant-2026-05-28",
+    tags: ["Lithium", "Geothermal", "Brine", "Critical raw materials", "Germany"],
   },
 ];
 
 const organizations = [
-  { id: "seed-org-pdac", name: "Prospectors & Developers Association of Canada (PDAC)", country: "Canada", website: "https://www.pdac.ca" },
-  { id: "seed-org-indaba", name: "Investing in African Mining Indaba", country: "South Africa", website: "https://miningindaba.com" },
-  { id: "seed-org-sme", name: "Society for Mining, Metallurgy & Exploration (SME)", country: "USA", website: "https://www.smenet.org" },
-  { id: "seed-org-ausimm", name: "AusIMM", country: "Australia", website: "https://www.ausimm.com" },
+  { id: "seed-org-tu-clausthal", name: "TU Clausthal", country: "Germany", website: "https://www.tu-clausthal.de" },
+  { id: "seed-org-messe-offenburg", name: "Messe Offenburg", country: "Germany", website: "https://www.geotherm-offenburg.de" },
+  { id: "seed-org-tu-freiberg", name: "TU Bergakademie Freiberg", country: "Germany", website: "https://tu-freiberg.de" },
+  { id: "seed-org-bmf-at", name: "Austrian Federal Ministry of Finance – Mining Section", country: "Austria", website: "https://www.bmf.gv.at" },
   { id: "seed-org-imwa", name: "International Mine Water Association (IMWA)", country: "International", website: "https://imwa.info" },
-  { id: "seed-org-imarc", name: "IMARC", country: "Australia", website: "https://imarcglobal.com" },
 ];
 
 // Dates are stored at 00:00 UTC on the local start/end day.
 const events = [
   {
-    id: "seed-event-indaba-2027",
-    title: "Investing in African Mining Indaba 2027",
-    description: "Africa's largest mining investment conference, bringing together governments, miners, investors and suppliers.",
-    date: "2027-02-08", endDate: "2027-02-11",
-    location: "CTICC, Cape Town", country: "South Africa",
-    url: "https://miningindaba.com/Page/about", organizationId: "seed-org-indaba",
+    id: "seed-event-clausthal-blasting-2027",
+    title: "25th Colloquium on Drilling and Blasting Technology (Kolloquium Bohr- und Sprengtechnik) 2027",
+    description: "German-language colloquium on drilling and blasting in mining, quarrying and tunnelling, held at TU Clausthal.",
+    date: "2027-02-03", endDate: "2027-02-04",
+    location: "Aula Academica, Clausthal-Zellerfeld", country: "Germany",
+    url: "https://mining-report.de/english/events/2027-02-04/", organizationId: "seed-org-tu-clausthal",
   },
   {
-    id: "seed-event-minexchange-2027",
-    title: "MINEXCHANGE 2027 SME Annual Conference & Expo",
-    description: "SME's annual conference and expo with technical sessions across mining, mineral processing, geotechnics and environment.",
-    date: "2027-02-28", endDate: "2027-03-03",
-    location: "Denver, Colorado", country: "USA",
-    url: "https://aimehq.org/how-to-get-involved/events/minexchange-2027-sme-annual-conference-expo", organizationId: "seed-org-sme",
+    id: "seed-event-geotherm-2027",
+    title: "GeoTHERM 2027 – Expo & Congress",
+    description: "Europe's large geothermal trade fair and congress; relevant for geothermal lithium and synergies with oil, gas and mining.",
+    date: "2027-02-25", endDate: "2027-02-26",
+    location: "Messe Offenburg, Offenburg", country: "Germany",
+    url: "https://www.geotherm-offenburg.de/en/presse/geotherm-2027-advance-ticket-sales-anniversary-event-have-begun-tickets-available-online", organizationId: "seed-org-messe-offenburg",
   },
   {
-    id: "seed-event-pdac-2027",
-    title: "PDAC 2027 Convention",
-    description: "The world's premier mineral exploration and mining convention.",
-    date: "2027-03-07", endDate: "2027-03-10",
-    location: "Toronto", country: "Canada",
-    url: "https://pdac.ca/convention-2027", organizationId: "seed-org-pdac",
+    id: "seed-event-bht-freiberg-2027",
+    title: "78th BHT – Freiberg University Forum 2027",
+    description: "TU Bergakademie Freiberg's annual forum with colloquia on mining, geotechnics, raw materials and metallurgy, plus a PhD conference.",
+    date: "2027-06-02", endDate: "2027-06-04",
+    location: "TU Bergakademie Freiberg, Freiberg", country: "Germany",
+    url: "https://tu-freiberg.de/en/bht", organizationId: "seed-org-tu-freiberg",
   },
   {
-    id: "seed-event-lom-tailings-2027",
-    title: "Life of Mine | Mine Waste and Tailings Conference 2027",
-    description: "AusIMM conference on mine planning for closure, mine waste and tailings management.",
-    date: "2027-07-27", endDate: "2027-07-29",
-    location: "Brisbane Convention & Exhibition Centre, Brisbane", country: "Australia",
-    url: "https://www.ausimm.com/conferences-and-events/life-of-mine-and-mine-waste-and-tailings-conference/", organizationId: "seed-org-ausimm",
+    id: "seed-event-mining-safety-at-2027",
+    title: "Annual Conference on Mining Safety 2027 (Jahrestagung für Sicherheit im Bergbau)",
+    description: "Austria's annual mining safety conference with talks and visits to mining operations.",
+    date: "2027-06-16", endDate: "2027-06-18",
+    location: "Congresszentrum Zehnerhaus, Bad Radkersburg", country: "Austria",
+    url: "https://www.bmf.gv.at/themen/bergbau/sicherheit-im-bergbau/jahrestagung-fuer-sicherheit-im-bergbau/vorankuendigung-2027.html", organizationId: "seed-org-bmf-at",
   },
   {
     id: "seed-event-imwa-2027",
@@ -116,58 +116,49 @@ const events = [
     location: "Košice", country: "Slovakia",
     url: "https://imwa.info/imwaconferencesandcongresses.html", organizationId: "seed-org-imwa",
   },
-  {
-    id: "seed-event-imarc-2027",
-    title: "IMARC 2027 – International Mining and Resources Conference + Expo",
-    description: "Australia's largest mining event, covering mining, investment, technology and METS.",
-    date: "2027-10-12", endDate: "2027-10-14",
-    location: "ICC Sydney", country: "Australia",
-    url: "https://imarcglobal.com/connect", organizationId: "seed-org-imarc",
-  },
 ];
 
 // Thread.tags use the "key:value" format read by app/api/community/route.ts.
 const threads = [
   {
-    id: "seed-thread-gistm-progress",
-    title: "GISTM: two-thirds of ICMM members' tailings facilities now in full conformance",
+    id: "seed-thread-crma-strategic-projects",
+    title: "EU Critical Raw Materials Act: 47 strategic projects selected in 13 member states",
     body:
-      "The Global Industry Standard on Tailings Management (GISTM) was launched in August 2020 by ICMM, UNEP and PRI. " +
-      "ICMM members had to disclose the conformance status of every tailings facility by August 2025. ICMM's progress report says 67% of 836 member facilities are in full conformance and the rest in partial conformance, " +
-      "while more than 80% of 'extreme' or 'very high' consequence facilities are fully conformant.\n\n" +
-      "If you work on a TSF: which GISTM requirements have been hardest to close out at your site (e.g. Engineer of Record, independent review, breach analysis)?\n\n" +
-      "Source: https://magazine.cim.org/en/news/2025/icmm-reports-two-thirds-of-tailings-facilities-now-in-full-conformance-with-global-standard-en/",
-    tags: ["tag:News", "commodity:All"],
+      "In March 2025 the European Commission selected the first 47 Strategic Projects under the Critical Raw Materials Act, in 13 member states including Germany, " +
+      "with about €22.5 billion of expected capital investment (25 extraction, 24 processing, 10 recycling, 2 substitution; 22 of them involve lithium). " +
+      "Strategic projects get faster permitting: at most 27 months for extraction and 15 months for other projects. The CRMA 2030 benchmarks are 10% of EU demand from EU extraction, 40% from processing and 25% from recycling.\n\n" +
+      "Is anyone working on one of these projects? Has the faster permitting made a difference in practice?\n\n" +
+      "Source: https://iom3.org/resource/eu-selects-47-raw-material-projects.html",
+    tags: ["tag:News", "country:EU", "commodity:Critical raw materials"],
   },
   {
-    id: "seed-thread-mount-polley",
-    title: "Case study: Mount Polley tailings dam failure (2014) – what went wrong",
+    id: "seed-thread-aznalcollar",
+    title: "Case study: Aznalcóllar (Los Frailes) tailings dam failure, Spain 1998",
     body:
-      "On 4 August 2014 the tailings storage facility embankment at Imperial Metals' Mount Polley copper-gold mine in British Columbia failed and released millions of cubic metres of tailings and water into Polley Lake and Hazeltine Creek. " +
-      "The independent expert panel found that the failure was triggered in a weak glaciolacustrine layer in the dam foundation that had not been properly characterised, combined with an oversteepened downstream slope. " +
-      "The case changed tailings practice worldwide: better site investigation, more conservative design, independent review, and fewer water-covered tailings.\n\n" +
-      "Discussion: how does your team investigate and model weak foundation layers before raising an embankment?\n\n" +
-      "Source: https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/health-safety/incident-information/incident-information/mount-polley-tailings-breach",
-    tags: ["tag:Case Study", "mine:Mount Polley", "mineType:Open pit", "country:Canada", "commodity:Copper-Gold"],
+      "On 25 April 1998 the tailings dam of the Boliden-Apirsa mine at Aznalcóllar (Andalusia) failed and released about 2 million m³ of pyritic sludge and 4 million m³ of acidic water into the Guadiamar river, towards the Doñana wetlands. " +
+      "The failure was caused by sliding in weak marly clay beneath the dam foundation, whose geology had not been adequately investigated.\n\n" +
+      "Discussion: what site investigation would you require today before raising a dam on overconsolidated clay?\n\n" +
+      "Source: https://www.stava1985.it/aznacollar-mine-reservoir-collapse-spain/?lang=en",
+    tags: ["tag:Case Study", "mine:Aznalcóllar", "mineType:Open pit", "country:Spain", "commodity:Zinc-Lead-Copper"],
   },
   {
-    id: "seed-thread-desal-vs-groundwater",
-    title: "Q&A: When does seawater desalination beat groundwater for a mine water supply?",
+    id: "seed-thread-ajka",
+    title: "Case study: Ajka red mud spill, Hungary 2010",
     body:
-      "Escondida (Chile) and the Persian Gulf–Sirjan pipeline (Iran) both moved to desalinated seawater, while Oyu Tolgoi (Mongolia) uses a deep saline aquifer. " +
-      "For those of you who have done water supply studies: what drove the decision at your site? Pumping head and energy cost, aquifer sustainability and permitting, community water use, or brine disposal?\n\n" +
-      "See the project pages on MiningHub for the numbers behind each example.",
-    tags: ["tag:Q&A", "commodity:Copper"],
+      "On 4 October 2010 a corner of a red mud reservoir at the Ajka alumina plant in western Hungary collapsed and released about 1 million m³ of highly alkaline red mud (pH around 13). " +
+      "It flooded Kolontár and Devecser, killed 10 people, injured more than a hundred and reached the Danube three days later. In 2019 ten managers and employees were convicted of violating waste-storage safety rules.\n\n" +
+      "What does this case teach about monitoring and emergency planning for facilities that store non-mining process residues?\n\n" +
+      "Source: https://en.wikipedia.org/wiki/Ajka_alumina_plant_accident",
+    tags: ["tag:Case Study", "mine:Ajka alumina plant", "country:Hungary", "commodity:Bauxite-Alumina"],
   },
   {
-    id: "seed-thread-kakula-dewatering",
-    title: "Case study: staged dewatering of a flooded underground mine (Kakula, 2025)",
+    id: "seed-thread-mine-water-rise",
+    title: "Q&A: How do you monitor a controlled mine water rise after closure?",
     body:
-      "After a seismic event in May 2025 flooded part of the Kakula mine in the DRC, Ivanhoe Mines ran a three-stage plan: stabilise the water level, " +
-      "then pump with high-capacity submersible pumps (5 × 650 L/s, installed in pairs down two 400 m shafts, on a dedicated 20 MW generator), then rehabilitate the permanent pump stations.\n\n" +
-      "What lessons would you take for emergency dewatering design and for sizing standby pumping capacity in new underground mines?\n\n" +
-      "Source: https://www.miningweekly.com/article/stage-two-dewatering-at-kakula-expected-to-start-imminently-2025-08-25",
-    tags: ["tag:Case Study", "mine:Kakula", "mineType:Underground", "country:DRC", "commodity:Copper"],
+      "In the Ruhr, RAG lets mine water rise from over 1,000 m to about 600 m depth while keeping a safety margin below drinking-water aquifers. In Lusatia, groundwater rebound after lignite mining is mobilising iron and sulphate into the Spree. " +
+      "For those working on post-mining water: which parameters and warning thresholds do you track (water level, pressure, chemistry, ground movement, methane), and how do you set trigger levels for restarting pumps?\n\n" +
+      "See the Ruhr and Lusatia project pages on MiningHub for background.",
+    tags: ["tag:Q&A", "country:Germany", "commodity:Coal-Lignite"],
   },
 ];
 
