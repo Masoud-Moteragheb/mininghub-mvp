@@ -27,10 +27,10 @@ export function Pagination({ currentPage, totalPages, basePath, searchParams = {
   }
 
   return (
-    <div className="mt-6 flex items-center justify-center gap-3 text-xs">
+    <div className="mt-10 flex items-center justify-center gap-3 text-sm">
       <Link
         href={buildHref(Math.max(1, currentPage - 1))}
-        className={`rounded-full border px-3 py-1 ${
+        className={`rounded-full border px-4 py-2 ${
           currentPage === 1
             ? "cursor-not-allowed border-slate-200 text-slate-300"
             : "border-slate-300 text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
@@ -46,7 +46,7 @@ export function Pagination({ currentPage, totalPages, basePath, searchParams = {
 
       <Link
         href={buildHref(Math.min(totalPages, currentPage + 1))}
-        className={`rounded-full border px-3 py-1 ${
+        className={`rounded-full border px-4 py-2 ${
           currentPage === totalPages
             ? "cursor-not-allowed border-slate-200 text-slate-300"
             : "border-slate-300 text-slate-700 hover:border-emerald-600 hover:text-emerald-700"

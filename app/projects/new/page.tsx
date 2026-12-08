@@ -59,8 +59,8 @@ export default function NewProjectPage() {
   }
 
   return (
-    <main className="py-10 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-semibold mb-2">Create new project</h1>
+    <div className="container-page max-w-3xl py-12">
+      <h1 className="mb-2 text-4xl font-bold">Share a project</h1>
       <p className="text-sm text-gray-500 mb-6">
         Add a case study or pilot project related to mining, mine water or
         hydrogeology.
@@ -133,6 +133,6 @@ export default function NewProjectPage() {
           </button>
         </div>
       </form>
-    </main>
+    </div>
   );
 }

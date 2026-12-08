@@ -4,6 +4,8 @@
 import { useState } from "react";
 import type { CommunityItem } from "@/app/community/page";
 import type { Reply } from "@/app/community/[id]/page";
+import CoverImage from "@/components/CoverImage";
+import { coverFor } from "@/lib/images";
 
 type Props = {
   post: CommunityItem;
@@ -69,7 +71,9 @@ export default function CommunityThreadClient({ post, initialReplies }: Props) {
   return (
     <div className="space-y-6">
       {/* Post header */}
-      <article className="rounded-xl border border-neutral-200 bg-white/80 p-4 shadow-sm shadow-black/5">
+      <article className="overflow-hidden rounded-3xl border border-paper-line bg-white">
+        <CoverImage image={coverFor({ id: post.id, title: post.title })} priority showCredit className="aspect-[21/9]" />
+        <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
           <div className="flex flex-wrap items-center gap-2">
             {post.tag && (
@@ -97,11 +101,11 @@ export default function CommunityThreadClient({ post, initialReplies }: Props) {
           <span>{formattedDate}</span>
         </div>
 
-        <h1 className="mt-3 text-xl font-semibold text-neutral-900">
+        <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
           {post.title}
         </h1>
 
-        <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-neutral-700">
+        <p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-ink-soft">
           {post.excerpt}
         </p>
 
@@ -117,17 +121,18 @@ export default function CommunityThreadClient({ post, initialReplies }: Props) {
               onClick={handleLike}
               className="inline-flex items-center gap-1 rounded-full bg-neutral-50 px-3 py-1 text-[11px] text-neutral-600 hover:bg-emerald-50 hover:text-emerald-800"
             >
-              <span>👍</span>
+              <span aria-hidden="true">▲</span><span className="sr-only">Like</span>
               <span>{likes}</span>
             </button>
 
             <span>{replies.length} replies</span>
           </div>
         </div>
+        </div>
       </article>
 
       {/* Reply form */}
-      <section className="rounded-xl border border-neutral-200 bg-white/70 p-4 shadow-sm shadow-black/5">
+      <section className="rounded-3xl border border-paper-line bg-white p-6 sm:p-8">
         <h2 className="text-sm font-semibold text-neutral-800">
           Add a reply
         </h2>

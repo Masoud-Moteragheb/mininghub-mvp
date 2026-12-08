@@ -1,320 +1,224 @@
 // app/page.tsx
 import Link from "next/link";
-import {
-  CalendarDays,
-  FolderKanban,
-  MessageCircle,
-  ArrowRight,
-} from "lucide-react";
-import type { ReactNode } from "react";
+import { format } from "date-fns";
+import { ArrowRight, CalendarDays, MapPin, MessageCircle, Search } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { coverFor, HERO_IMAGE } from "@/lib/images";
+import { displayTags, tagValue } from "@/lib/tags";
+import CoverImage from "@/components/CoverImage";
 
-// این خط باعث می‌شود صفحه همیشه دیتای تازه از دیتابیس بگیرد
+// Always read fresh data from the database.
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  // آمار کلی
-  const [projectCount, threadCount, eventCount] = await Promise.all([
+  const now = new Date();
+
+  const [projectCount, threadCount, upcomingCount, eventCountries, projects, threads, events] = await Promise.all([
     prisma.project.count(),
     prisma.thread.count(),
-    prisma.event.count(),
+    prisma.event.count({ where: { date: { gte: now } } }),
+    prisma.event.findMany({ where: { country: { not: null } }, select: { country: true }, distinct: ["country"] }),
+    prisma.project.findMany({ orderBy: { createdAt: "desc" }, take: 4 }),
+    prisma.thread.findMany({ orderBy: { createdAt: "desc" }, take: 3 }),
+    prisma.event.findMany({ where: { date: { gte: now } }, orderBy: { date: "asc" }, take: 3 }),
   ]);
 
-  // آخرین ۳ مورد از هر بخش
-  const [latestProjects, latestThreads, latestEvents] = await Promise.all([
-    prisma.project.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 3,
-    }),
-    prisma.thread.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 3,
-    }),
-    prisma.event.findMany({
-      where: { date: { gte: new Date() } }, // فقط رویدادهای آینده
-      orderBy: { date: "asc" }, // نزدیک‌ترین رویدادها
-      take: 3,
-    }),
-  ]);
+  const [featured, ...moreProjects] = projects;
+  const heroImage = featured ? coverFor(featured) : HERO_IMAGE;
+
+  const stats = [
+    { value: projectCount, label: "Projects", caption: "Case studies and pilots" },
+    { value: threadCount, label: "Discussions", caption: "Q&A and field lessons" },
+    { value: upcomingCount, label: "Upcoming events", caption: "Conferences and workshops" },
+    { value: eventCountries.length, label: "Countries", caption: "Where events take place" },
+  ];
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <>
       {/* HERO */}
-      <section className="border-b bg-emerald-50/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
-              Mining • Mine water • Hydrogeology
-            </p>
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-              Welcome to <span className="text-emerald-700">MiningHub</span>
-            </h1>
-            <p className="text-slate-700">
-              Showcase mining projects, share real-world experiences on mine
-              water and hydrogeology, and collaborate with engineers,
-              researchers, and companies in one professional space.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/projects"
-                className="inline-flex items-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-slate-800"
-              >
-                Browse projects
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="/community"
-                className="inline-flex items-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:border-emerald-500 hover:text-emerald-700"
-              >
-                Join the community
-              </Link>
+      <section className="container-page grid items-center gap-12 pb-16 pt-12 md:pt-20 lg:grid-cols-2">
+        <div className="space-y-7">
+          <p className="eyebrow text-water">Mining · Mine water · Hydrogeology</p>
+          <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
+            Where mining and water engineers share what actually works.
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
+            Real dewatering, mine-water and hydrogeology projects, honest field lessons and the events that matter, in
+            one professional network.
+          </p>
+
+          <form action="/projects" className="flex max-w-xl gap-2 rounded-2xl border border-paper-line bg-white p-1.5 shadow-sm">
+            <label className="flex flex-1 items-center gap-3 pl-3">
+              <Search className="h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
+              <span className="sr-only">Search projects</span>
+              <input
+                name="q"
+                placeholder="Search projects, e.g. pit lake, mine water…"
+                className="w-full bg-transparent py-3 text-base outline-none placeholder:text-ink-muted"
+              />
+            </label>
+            <button className="btn-dark rounded-xl">Search</button>
+          </form>
+
+          <div className="flex flex-wrap gap-3">
+            <Link href="/projects" className="btn-primary">
+              Browse projects <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/community" className="btn-ghost">
+              Join the discussion
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative">
+          <CoverImage image={heroImage} priority showCredit className="aspect-[4/3] rounded-3xl shadow-xl shadow-black/10" />
+          {featured && (
+            <Link
+              href={`/projects/${featured.id}`}
+              className="absolute -bottom-8 left-4 right-4 rounded-2xl bg-ink p-5 text-white shadow-xl transition hover:-translate-y-0.5 sm:left-auto sm:right-6 sm:w-80"
+            >
+              <span className="eyebrow text-copper-light">Featured project</span>
+              <span className="mt-2 line-clamp-2 block font-display text-lg font-semibold leading-snug">{featured.title}</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm text-white/70">
+                Read the case study <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="container-page mt-8">
+        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-paper-line bg-paper-line gap-px lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-white p-6 sm:p-7">
+              <dd className="font-display text-4xl font-bold tracking-tight">{s.value}</dd>
+              <dt className="mt-1 font-semibold">{s.label}</dt>
+              <p className="text-sm text-ink-muted">{s.caption}</p>
             </div>
-          </div>
+          ))}
+        </dl>
+      </section>
 
-          <div className="grid w-full max-w-md grid-cols-3 gap-3 text-sm md:text-base">
-            <HeroStat
-              label="Projects"
-              value={projectCount}
-              caption="Case studies & pilots"
-            />
-            <HeroStat
-              label="Discussions"
-              value={threadCount}
-              caption="Q&A • Best practices"
-            />
-            <HeroStat
-              label="Events"
-              value={eventCount}
-              caption="Workshops & webinars"
-            />
+      {/* PROJECTS */}
+      {moreProjects.length > 0 && (
+        <section className="container-page mt-24 space-y-8">
+          <SectionHeader eyebrow="Featured projects" title="Learn from real sites" href="/projects" linkLabel="View all projects" />
+          <div className="grid gap-6 md:grid-cols-3">
+            {moreProjects.map((p) => {
+              const tags = displayTags(p.tags);
+              return (
+                <Link key={p.id} href={`/projects/${p.id}`} className="card group flex flex-col overflow-hidden">
+                  <CoverImage image={coverFor(p)} className="aspect-[16/10]" />
+                  <div className="flex flex-1 flex-col gap-3 p-5">
+                    {tags[0] && <span className="chip w-fit bg-copper-tint text-copper-dark">{tags[0]}</span>}
+                    <h3 className="line-clamp-2 text-lg font-semibold leading-snug group-hover:text-copper">{p.title}</h3>
+                    {p.summary && <p className="line-clamp-3 text-sm leading-relaxed text-ink-soft">{p.summary}</p>}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+        </section>
+      )}
+
+      {/* COMMUNITY + EVENTS */}
+      <section className="container-page mt-24 grid gap-6 lg:grid-cols-5">
+        <div className="rounded-3xl border border-paper-line bg-white p-6 sm:p-8 lg:col-span-3">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <h2 className="flex items-center gap-2 text-2xl font-bold">
+              <MessageCircle className="h-6 w-6 text-water" aria-hidden="true" /> From the community
+            </h2>
+            <Link href="/community" className="text-sm font-semibold hover:text-copper">All discussions →</Link>
+          </div>
+          {threads.length === 0 ? (
+            <p className="py-6 text-ink-muted">No discussions yet. Start the first one.</p>
+          ) : (
+            <ul className="divide-y divide-paper-line">
+              {threads.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/community/${t.id}`} className="group flex gap-4 py-4">
+                    <CoverImage image={coverFor(t)} className="h-16 w-20 shrink-0 rounded-xl" />
+                    <div className="min-w-0 space-y-1">
+                      <span className="chip bg-water-tint text-water-dark">{tagValue(t.tags, "tag") ?? "Discussion"}</span>
+                      <p className="line-clamp-2 font-semibold group-hover:text-copper">{t.title}</p>
+                      <p className="text-xs text-ink-muted">
+                        {t.replies} replies · {t.likes} likes · {format(t.createdAt, "MMM d, yyyy")}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-3xl border border-paper-line bg-white p-6 sm:p-8 lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <h2 className="flex items-center gap-2 text-2xl font-bold">
+              <CalendarDays className="h-6 w-6 text-copper" aria-hidden="true" /> Upcoming events
+            </h2>
+            <Link href="/events" className="text-sm font-semibold hover:text-copper">All →</Link>
+          </div>
+          {events.length === 0 ? (
+            <p className="py-6 text-ink-muted">No upcoming events yet.</p>
+          ) : (
+            <ul className="space-y-3">
+              {events.map((e) => (
+                <li key={e.id}>
+                  <Link href={`/events/${e.id}`} className="group flex items-center gap-4 rounded-2xl p-2 transition hover:bg-paper">
+                    <span className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-ink text-white">
+                      <span className="text-[11px] font-semibold uppercase text-copper-light">{format(e.date, "MMM")}</span>
+                      <span className="font-display text-2xl font-bold leading-none">{format(e.date, "d")}</span>
+                    </span>
+                    <span className="min-w-0 space-y-1">
+                      <span className="line-clamp-2 block font-semibold leading-snug group-hover:text-copper">{e.title}</span>
+                      {(e.location || e.country) && (
+                        <span className="flex items-center gap-1 text-xs text-ink-muted">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="truncate">{[e.location, e.country].filter(Boolean).join(", ")}</span>
+                        </span>
+                      )}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
-      {/* SUMMARY CARDS */}
-      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-8 md:grid-cols-3">
-        <SummaryCard
-          icon={<FolderKanban className="h-5 w-5" />}
-          title="Projects"
-          description="Real-world mine water, dewatering and environmental projects from around the world."
-          href="/projects"
-          linkLabel="View all projects"
-        />
-        <SummaryCard
-          icon={<MessageCircle className="h-5 w-5" />}
-          title="Community"
-          description="Ask questions, share experience and discuss best practices with other professionals."
-          href="/community"
-          linkLabel="Explore community"
-        />
-        <SummaryCard
-          icon={<CalendarDays className="h-5 w-5" />}
-          title="Events"
-          description="Conferences, workshops and webinars related to mining and water resources."
-          href="/events"
-          linkLabel="See all events"
-        />
-      </section>
-
-      {/* LATEST CONTENT */}
-      <section className="mx-auto max-w-6xl space-y-12 px-4 pb-16">
-        {/* Latest projects */}
-        <div className="space-y-4">
-          <SectionHeader
-            title="Latest projects"
-            href="/projects"
-            linkLabel="View all projects"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {latestProjects.length === 0 ? (
-              <EmptyCard text="No projects yet. Be the first to add one." />
-            ) : (
-              latestProjects.map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/projects/${p.id}`}
-                  className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/70 hover:shadow-md"
-                >
-                  <p className="line-clamp-2 text-sm font-semibold text-slate-900">
-                    {p.title}
-                  </p>
-                  <p className="mt-2 line-clamp-3 text-xs text-slate-600">
-                    {p.summary ?? ""}
-                  </p>
-                </Link>
-              ))
-            )}
+      {/* CTA */}
+      <section className="container-page mt-24">
+        <div className="flex flex-col gap-8 rounded-[28px] bg-ink p-8 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl space-y-3">
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Your project could help the next engineer.</h2>
+            <p className="text-lg leading-relaxed text-white/70">
+              Share a case study in ten minutes: the site, the problem, what you tried and what you would do differently.
+            </p>
           </div>
-        </div>
-
-        {/* Latest community threads */}
-        <div className="space-y-4">
-          <SectionHeader
-            title="Latest community threads"
-            href="/community"
-            linkLabel="Go to community"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {latestThreads.length === 0 ? (
-              <EmptyCard text="No discussions yet. Start the first thread." />
-            ) : (
-              latestThreads.map((t) => (
-                <Link
-                  key={t.id}
-                  href={`/community/${t.id}`}
-                  className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/70 hover:shadow-md"
-                >
-                  <span className="inline-flex w-fit rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-                    {threadTagLabel(t.tags)}
-                  </span>
-                  <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900">
-                    {t.title}
-                  </p>
-                  <p className="mt-2 line-clamp-3 text-xs text-slate-600">
-                    {t.body?.slice(0, 160) ?? ""}
-                  </p>
-                  <span className="mt-3 text-xs text-slate-400">
-                    {t.replies} replies • {t.likes} likes
-                  </span>
-                </Link>
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* Upcoming events */}
-        <div className="space-y-4">
-          <SectionHeader
-            title="Upcoming events"
-            href="/events"
-            linkLabel="See all events"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {latestEvents.length === 0 ? (
-              <EmptyCard text="No upcoming events yet." />
-            ) : (
-              latestEvents.map((e) => (
-                <Link
-                  key={e.id}
-                  href={`/events/${e.id}`}
-                  className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500/70 hover:shadow-md"
-                >
-                  <p className="line-clamp-2 text-sm font-semibold text-slate-900">
-                    {e.title}
-                  </p>
-                  <p className="mt-1 text-[11px] text-slate-500">
-                    {e.date ? formatEventDate(e.date) : "Date TBD"}
-                  </p>
-                  <p className="mt-2 line-clamp-3 text-xs text-slate-600">
-                    {e.description ?? ""}
-                  </p>
-                </Link>
-              ))
-            )}
+          <div className="flex flex-wrap gap-3">
+            <Link href="/projects/new" className="btn-primary px-7 py-4 text-base">Share a project</Link>
+            <Link href="/community" className="btn border border-white/30 px-7 py-4 text-base text-white hover:bg-white/10">
+              Ask the community
+            </Link>
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }
 
-// ------------ Small presentational components ------------
-
-function HeroStat({
-  label,
-  value,
-  caption,
-}: {
-  label: string;
-  value: number;
-  caption: string;
-}) {
+function SectionHeader({ eyebrow, title, href, linkLabel }: { eyebrow: string; title: string; href: string; linkLabel: string }) {
   return (
-    <div className="flex flex-col rounded-xl bg-white px-4 py-3 text-slate-900 shadow-sm">
-      <span className="text-xs font-medium text-slate-500">{label}</span>
-      <span className="mt-1 text-xl font-semibold">
-        {value.toLocaleString?.() ?? value}
-      </span>
-      <span className="mt-1 text-[11px] text-slate-500">{caption}</span>
-    </div>
-  );
-}
-
-function SummaryCard({
-  icon,
-  title,
-  description,
-  href,
-  linkLabel,
-}: {
-  icon: ReactNode;
-  title: string;
-  description: string;
-  href: string;
-  linkLabel: string;
-}) {
-  return (
-    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-          {icon}
-        </div>
-        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="space-y-2">
+        <p className="eyebrow text-copper">{eyebrow}</p>
+        <h2 className="text-3xl font-bold sm:text-4xl">{title}</h2>
       </div>
-      <p className="mt-2 text-xs text-slate-600">{description}</p>
-      <Link
-        href={href}
-        className="mt-3 inline-flex items-center text-xs font-medium text-emerald-700 hover:text-emerald-900"
-      >
-        {linkLabel}
-        <ArrowRight className="ml-1 h-3 w-3" />
+      <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-copper">
+        {linkLabel} <ArrowRight className="h-4 w-4" />
       </Link>
     </div>
   );
-}
-
-function SectionHeader({
-  title,
-  href,
-  linkLabel,
-}: {
-  title: string;
-  href: string;
-  linkLabel: string;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <Link
-        href={href}
-        className="inline-flex items-center text-xs font-medium text-emerald-700 hover:text-emerald-900"
-      >
-        {linkLabel}
-        <ArrowRight className="ml-1 h-3 w-3" />
-      </Link>
-    </div>
-  );
-}
-
-function EmptyCard({ text }: { text: string }) {
-  return (
-    <div className="col-span-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center text-xs text-slate-500">
-      {text}
-    </div>
-  );
-}
-
-function threadTagLabel(tags?: string[] | null) {
-  const raw = tags?.find((t) => t.startsWith("tag:")) ?? tags?.[0];
-  if (!raw) return "Q&A";
-  return raw.startsWith("tag:") ? raw.slice(4).trim() || "Q&A" : raw;
-}
-
-function formatEventDate(date: Date | string) {
-  const d = new Date(date);
-  return d.toLocaleDateString("en-US", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
 }

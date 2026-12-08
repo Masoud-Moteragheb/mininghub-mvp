@@ -1,3 +1,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper text-ink font-sans; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-copper ring-offset-2 ring-offset-paper; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition; }
+  .btn-primary { @apply btn bg-copper text-white hover:bg-copper-dark; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-black; }
+  .btn-ghost { @apply btn border border-paper-line bg-white text-ink hover:border-ink; }
+  .card { @apply rounded-2xl border border-paper-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em]; }
+  .chip { @apply inline-flex items-center rounded-full bg-paper-tint px-3 py-1 text-xs font-medium text-ink-soft; }
+  .dots { background-image: radial-gradient(#C9C4BA 1.2px, transparent 1.3px); background-size: 14px 14px; }
+}

@@ -2,93 +2,82 @@
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import Link from "next/link";
+import { ArrowLeft, Building2, CalendarDays, ExternalLink, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { coverFor } from "@/lib/images";
+import CoverImage from "@/components/CoverImage";
 
 type EventDetailPageProps = {
   params: Promise<{ id: string }>;
 };
 
-export default async function EventDetailPage({ params }: EventDetailPageProps) {
-  // params یک Promise است → اول await
+export async function generateMetadata({ params }: EventDetailPageProps) {
   const { id } = await params;
+  const e = await prisma.event.findUnique({ where: { id }, select: { title: true } });
+  return { title: e?.title ?? "Event" };
+}
 
-  if (!id || typeof id !== "string") {
-    notFound();
-  }
+export default async function EventDetailPage({ params }: EventDetailPageProps) {
+  const { id } = await params;
+  if (!id || typeof id !== "string") notFound();
 
   const event = await prisma.event.findUnique({
     where: { id },
-    include: {
-      organization: true,
-    },
+    include: { organization: true },
   });
+  if (!event) notFound();
 
-  if (!event) {
-    notFound();
-  }
+  const dateText =
+    event.endDate && format(event.endDate, "yyyy-MM-dd") !== format(event.date, "yyyy-MM-dd")
+      ? `${format(event.date, "d MMMM")} – ${format(event.endDate, "d MMMM yyyy")}`
+      : format(event.date, "EEEE, d MMMM yyyy");
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/events"
-          className="text-sm text-gray-500 hover:text-gray-700"
-        >
-          ← Back to events
-        </Link>
+    <article className="pb-8">
+      <div className="relative">
+        <CoverImage image={coverFor(event)} priority showCredit className="h-[320px] sm:h-[420px]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="container-page absolute inset-x-0 bottom-0 pb-10 text-white">
+          <Link href="/events" className="pointer-events-auto mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-white/80 hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> All events
+          </Link>
+          <h1 className="max-w-4xl text-3xl font-bold leading-tight sm:text-5xl">{event.title}</h1>
+        </div>
       </div>
 
-      <section className="rounded-2xl bg-white p-8 shadow-sm space-y-4">
-        <div className="text-xs text-gray-500 flex items-center gap-2">
-          <span>
-            {event.date
-              ? format(event.date, "MMMM dd, yyyy")
-              : "Date to be confirmed"}
-          </span>
-          {event.country && (
-            <>
-              <span>•</span>
-              <span className="capitalize">{event.country}</span>
-            </>
-          )}
+      <div className="container-page mt-10 grid gap-8 lg:grid-cols-[2fr_1fr]">
+        <div className="rounded-3xl border border-paper-line bg-white p-6 sm:p-10">
+          <h2 className="text-2xl font-bold">About this event</h2>
+          <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-ink-soft">
+            {event.description || "More details will follow."}
+          </p>
         </div>
 
-        <h1 className="text-3xl font-semibold text-gray-900">
-          {event.title}
-        </h1>
-
-        {event.location && (
-          <p className="text-gray-700">
-            📍 {event.location}
-          </p>
-        )}
-
-        {event.organization && (
-          <p className="text-sm text-gray-500">
-            Organized by{" "}
-            <span className="font-medium">{event.organization.name}</span>
-          </p>
-        )}
-
-        {event.description && (
-          <p className="mt-4 text-gray-700 whitespace-pre-line">
-            {event.description}
-          </p>
-        )}
-
-        {event.url && (
-          <div className="pt-4">
-            <a
-              href={event.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800"
-            >
-              Open event website
+        <aside className="h-fit space-y-5 rounded-3xl bg-ink p-6 text-white sm:p-8">
+          <InfoRow icon={<CalendarDays className="h-5 w-5" />} label="Date" value={dateText} />
+          {(event.location || event.country) && (
+            <InfoRow icon={<MapPin className="h-5 w-5" />} label="Location" value={[event.location, event.country].filter(Boolean).join(", ")} />
+          )}
+          {event.organization && <InfoRow icon={<Building2 className="h-5 w-5" />} label="Organiser" value={event.organization.name} />}
+          {event.url && (
+            <a href={event.url} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
+              Event website <ExternalLink className="h-4 w-4" />
             </a>
-          </div>
-        )}
-      </section>
+          )}
+        </aside>
+      </div>
+    </article>
+  );
+}
+
+function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="flex gap-3">
+      <span className="mt-0.5 text-copper-light" aria-hidden="true">{icon}</span>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-white/60">{label}</p>
+        <p className="font-medium">{value}</p>
+      </div>
     </div>
   );
 }

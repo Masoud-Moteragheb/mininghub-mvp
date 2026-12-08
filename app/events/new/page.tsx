@@ -12,10 +12,10 @@ export default async function NewEventPage() {
   });
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <section className="border-b bg-white">
+    <div>
+      <section className="border-b border-paper-line bg-white">
         <div className="mx-auto max-w-4xl px-4 py-6">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-4xl font-bold">
             Create new event
           </h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -27,6 +27,6 @@ export default async function NewEventPage() {
       <section className="mx-auto max-w-4xl px-4 py-8">
         <NewEventForm organizations={organizations} />
       </section>
-    </main>
+    </div>
   );
 }
